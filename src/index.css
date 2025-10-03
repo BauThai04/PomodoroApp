@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden; /* Ẩn scroll */
+  font-family: 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* Toàn bộ màn hình */
+.app-background {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 1.5s ease;
+}
+
+/* Nền theo mode */
+.work-bg {
+  background: linear-gradient(135deg, #b33a3a 0%, #d65c5c 100%); /* đỏ sáng hơn */
+}
+
+.break-bg {
+  background: linear-gradient(135deg, #1e5631 0%, #cdeccf 100%); /* xanh sẫm pha trắng nhạt */
+}
+
+/* Khung trong suốt (glassmorphism) */
+.pomodoro-glass {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 20px;
+  padding: 2rem;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  color: #222;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  animation: fadeIn 0.6s ease;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Tiêu đề */
+.pomodoro-glass h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+/* Đồng hồ */
+.timer-display {
+  font-size: 4rem;
+  font-weight: bold;
+  margin: 1.5rem 0;
+  letter-spacing: 2px;
+}
+
+/* Nhóm nút */
+/* Nhóm nút */
+.button-group {
+  position: relative;
+  margin-top: 2rem; /* cách xa timer hơn */
+  min-height: 100px; /* tạo không gian cho nút góc */
+}
+
+/* Nút chính (Start/Pause) ở giữa */
+.main-btn {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 14px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: #fff;
+  transition: all 0.3s ease;
+  margin-bottom: 3rem; /* ✅ chừa khoảng cách lớn hơn với nút góc */
+}
+
+/* Nút Reset và Next ở góc */
+.corner-btn {
+  position: absolute;
+  bottom: -10px;   /* ✅ dịch xuống thêm */
+  padding: 0.7rem 1.2rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Reset ở góc trái */
+.reset-btn {
+  left: 0;
+  background: #ffe0b2;
+  color: #d46b08;
+}
+
+/* Next ở góc phải */
+.next-btn {
+  right: 0;
+  background: #fff;
+  color: #1e5631;
+}
+
+/* Pause style */
+.pause-btn {
+  background: #f0f0f0;
+  color: #333;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+/* Select âm báo */
+.sound-select {
+  margin-bottom: 1.5rem;
+  position: relative;
+  display: inline-block;
+}
+
+.sound-select select {
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.95rem;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Animation cho droplist */
+.sound-select select:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.sound-select select:focus {
+  outline: none;
+  animation: pulse 1s infinite;
+}
+
+/* Lịch sử */
+.history-list {
+  text-align: left;
+  margin-top: 1rem;
+  max-height: 120px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.history-list li {
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+  list-style: "⏱ ";
+}
+
+/* Hiệu ứng */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(30,86,49,0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(30,86,49,0); }
+  100% { box-shadow: 0 0 0 0 rgba(30,86,49,0); }
+}
